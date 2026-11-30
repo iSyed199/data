@@ -48,7 +48,7 @@ def _define_flags() -> None:
     )
     flags.DEFINE_integer(
         'max_workers',
-        4,
+        1,
         'Maximum number of parallel threads for e-Stat dbview requests.',
     )
 
@@ -518,7 +518,7 @@ def fetch_dbview_csv(
             if _is_non_retryable_http_error(err):
                 break
             if attempt < 3:
-                sleep_sec = 2.0 * (attempt + 1)
+                sleep_sec = 10.0 * (attempt + 1)
                 logging.warning(
                     'dbview download attempt %d/4 for sid=%s failed: %s; retrying in %.1fs',
                     attempt + 1,
@@ -599,7 +599,7 @@ def fetch_dashboard_csv(
             if _is_non_retryable_http_error(err):
                 break
             if attempt < 3:
-                sleep_sec = 2.0 * (attempt + 1)
+                sleep_sec = 10.0 * (attempt + 1)
                 logging.warning(
                     'Dashboard dataSearch attempt %d/4 failed: %s; retrying in %.1fs',
                     attempt + 1,
@@ -663,7 +663,7 @@ def _cleanup_stale_csvs(output_dir: str) -> None:
 
 def download_all(
     output_dir: str,
-    max_workers: int = 4,
+    max_workers: int = 1,
 ) -> None:
     """Downloads all 17 raw Japan Census and annual CSV files from e-Stat."""
     os.makedirs(output_dir, exist_ok=True)
