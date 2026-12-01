@@ -47,10 +47,11 @@ def extract_and_process():
                 if filename.endswith(".csv") and "ALL_AREAS" in filename
             ]
             input_file_path = os.path.join(INPUT_DIR, input_file[0])
+
             for filename in os.listdir(INPUT_DIR):
                 file_path = os.path.join(INPUT_DIR, filename)
-                if file_path == input_file_path:
-                    logging.info(f"Keeping file: {input_file_path}")
+                if file_path == input_file_path or file_path == zip_path:
+                    logging.info(f"Keeping file: {file_path}")
                     continue
                 if os.path.isfile(file_path):
                     os.remove(file_path)
