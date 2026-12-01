@@ -220,6 +220,18 @@ class USAirEmissionTrends:
         df = df.dropna(subset=['fips_num'])
         df = df[(df['fips_num'] > 0) &
                 (df['fips_num'] <= TRIBAL_GEOCODE_START_RANGE)]
+
+        # Map known deprecated FIPS codes to current ones
+        fips_map = {
+            2280: 2275,
+            2201: 2198,
+            2232: 2105,
+            2261: 2063,
+            46113: 46102,
+            51515: 51019,
+        }
+        df['fips_num'] = df['fips_num'].replace(fips_map)
+
         df['geo_Id'] = 'geoId/' + df['fips_num'].astype(int).astype(
             str).str.zfill(5)
         df = df.drop(columns=['fips_num'])
