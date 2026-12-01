@@ -2,6 +2,13 @@
   "schema_version": "1.0",
   "rules": [
     {
+      "rule_id": "check_lint_error_count",
+      "validator": "LINT_ERROR_COUNT",
+      "params": {
+        "threshold": 300000
+      }
+    },
+    {
       "rule_id": "check_max_date_freshness",
       "description": "Verify MaxDate is within allowable publication lag for rolling annual series (CURRENT_YEAR - 4) and at least 2020 for quinquennial Population Census series, and values are non-negative (and within [0, 100] for rates) across all 101 indicators",
       "validator": "SQL_VALIDATOR",
