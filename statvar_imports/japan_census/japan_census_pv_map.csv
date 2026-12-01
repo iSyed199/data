@@ -38,7 +38,7 @@ jpn_gender_age_total_population.csv,observationAbout,00000
 95～99歳,age,[95 99 Years]
 100～104歳,age,[100 104 Years]
 105～109歳,age,[105 109 Years]
-110歳以上,age,[110 - Years]
+110歳以上,age,Years110Onwards
 （再掲）15歳未満,age,YearsUpto14
 （再掲）15～64歳,age,[15 64 Years]
 （再掲）65歳以上,age,[65 - Years]
