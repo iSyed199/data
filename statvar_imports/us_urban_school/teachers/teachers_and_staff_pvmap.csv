@@ -1,5 +1,5 @@
 YEAR,observationDate,{Data},measuredProperty,count,statType,measuredValue,,,,,,
-ncesid,observationAbout,nces/{Data},,,,,,,,,,
+ncesid,observationAbout,dcid:nces/{Data},,,,,,,,,,
 TOT_FTE,value,{Number},#Filter,Allow=int(value) >= 0,populationType,Teacher,employmentStatus,FullTimeEmployee,,,,
 SCH_FTETEACH_TOT,value,{Number},#Filter,Allow=int(value) >= 0,populationType,Teacher,employmentStatus,FullTimeEmployee,,,,
 FTE_CERT,value,{Number},#Filter,Allow=int(value) >= 0,populationType,Teacher,employmentStatus,FullTimeEmployee,certificationStatus,Certified,,
