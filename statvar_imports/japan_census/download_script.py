@@ -57,7 +57,7 @@ ESTAT_DBVIEW_BASE_URL = 'https://www.e-stat.go.jp/dbview'
 ESTAT_DASHBOARD_DOWNLOAD_URL = (
     'https://dashboard.e-stat.go.jp/download/dataSearch')
 _DBVIEW_MAX_ATTEMPTS = 6
-_DBVIEW_RETRY_BACKOFF_SECS = (5.0, 10.0, 20.0, 40.0, 60.0)
+_DBVIEW_RETRY_BACKOFF_SECS = (10.0, 20.0, 40.0, 60.0, 80.0)
 
 # Raw CSV tables downloaded directly from e-Stat dbview and Dashboard dataSearch
 DBVIEW_CONFIGS: dict[str, dict[str, Any]] = {
@@ -611,7 +611,7 @@ def fetch_dashboard_csv(
             if _is_non_retryable_http_error(err):
                 break
             if attempt < 3:
-                sleep_sec = 2.0 * (attempt + 1)
+                sleep_sec = 10.0 * (attempt + 1)
                 logging.warning(
                     'Dashboard dataSearch attempt %d/4 failed: %s; retrying in %.1fs',
                     attempt + 1,
