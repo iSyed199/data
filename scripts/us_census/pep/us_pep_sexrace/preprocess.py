@@ -313,7 +313,7 @@ def downloadFiles(config_files: list, test=False):
                 elif "county_2020_2022.json" in config_file:
                     process_county_2020_2022(files)
             except Exception as e:
-                logging.fatal(f"Failed to process {config_file}: {e}")
+                logging.error(f"Failed to process {config_file}: {e}")
 
         global _FILES_TO_DOWNLOAD
         for file in _FILES_TO_DOWNLOAD or []:
@@ -328,20 +328,20 @@ def downloadFiles(config_files: list, test=False):
             try:
                 process_national_2020_2029(url)
             except Exception as e:
-                logging.fatal(
+                logging.error(
                     f"Failed to process national 2020-2029 for {url}: {e}")
             try:
                 process_county_2020_2029(url)
             except Exception as e:
-                logging.fatal(
+                logging.error(
                     f"Failed to process county 2020-2029 for {url}: {e}")
             try:
                 process_state_2020_2029(url)
             except Exception as e:
-                logging.fatal(
+                logging.error(
                     f"Failed to process state 2020-2029 for {url}: {e}")
     except Exception as e:
-        logging.fatal(f"There is an error while downloading the files {e}")
+        logging.error(f"There is an error while downloading the files {e}")
     finally:
         global _LAST_FETCHED_URL
         _LAST_FETCHED_URL = (None, None)
