@@ -2,6 +2,13 @@
   "schema_version": "1.0",
   "rules": [
     {
+      "rule_id": "check_missing_refs_count",
+      "validator": "MISSING_REFS_COUNT",
+      "params": {
+        "threshold": 7
+      }
+    },
+    {
       "rule_id": "check_rpp_max_date_consistent",
       "description": "Verifies all Regional Price Parity StatVars share a uniform latest observation year.",
       "validator": "MAX_DATE_CONSISTENT",
