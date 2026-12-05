@@ -2,6 +2,13 @@
     "schema_version": "1.0",
     "rules": [
         {
+            "rule_id": "check_lint_error_count",
+            "validator": "LINT_ERROR_COUNT",
+            "params": {
+                "threshold": 1000000
+            }
+        },
+        {
             "rule_id": "check_goldens_summary_report",
             "validator": "GOLDENS_CHECK",
             "params": {
