@@ -1,5 +1,5 @@
 YEAR,observationDate,{Data},populationType,Student,measuredProperty,count,statType,measuredValue
-ncesid,observationAbout,nces/{Data},schoolSubject,Algebra1
+ncesid,observationAbout,dcid:nces/{Data},schoolSubject,Algebra1
 SCH_ALGENR_G0708_HI_M,schoolEnrollment,EnrolledInSchool,schoolGradeLevel,Grades7To8,ethnicity,Hispanic,gender,Male,value,{Number},#Filter,Allow=int(value) >= 0
 SCH_ALGENR_G0708_HI_F,schoolEnrollment,EnrolledInSchool,schoolGradeLevel,Grades7To8,ethnicity,Hispanic,gender,Female,value,{Number},#Filter,Allow=int(value) >= 0
 SCH_ALGENR_G0708_AM_M,schoolEnrollment,EnrolledInSchool,schoolGradeLevel,Grades7To8,race,AmericanIndianOrAlaskaNativeAlone,gender,Male,value,{Number},#Filter,Allow=int(value) >= 0
